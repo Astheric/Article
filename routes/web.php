@@ -8,21 +8,21 @@ use App\Models\Category;
 
 
 Route::get('/', function () {
-    return view('home', ['title' => 'Home Page']);
+    return view('home', ['title' => 'Home Page','p' => 'Halaman utama dari website ini']);
 });
 
 Route::get('/about', function () {
-    return view('about',['title' => 'About']);
+    return view('about',['title' => 'About','p' => 'Berisi latar belakang website ini dibuat']);
 });
 
 Route::get('/posts', function () {
     // $posts = Post::with('author','category')->latest()->get();
     $posts = Post::latest()->get();
-    return view('posts',['title' => 'Blog','posts' => $posts]);
+    return view('posts',['title' => 'Blog','p' => 'Cari article yang membuatmu tertarik.','posts' => $posts]);
 });
 
 Route::get('/posts/{post:slug}', function(Post $post) {
-    return view('post',['title' => 'Single Post','post' => $post]);
+    return view('post',['title' => 'Single Post','p' => 'Satu Article','post' => $post]);
 });
 
 Route::get('/authors/{user:username}', function(User $user) {
@@ -36,5 +36,5 @@ Route::get('/categories/{category:slug}', function(Category $category) {
 });
 
 Route::get('/contact', function () {
-    return view('contact',['title' => 'Contact']);
+    return view('contact',['title' => 'Contact','p' => 'Tertarik dengen pembuat web ini?']);
 });

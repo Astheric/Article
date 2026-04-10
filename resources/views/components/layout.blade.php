@@ -1,3 +1,4 @@
+@props(['p' => 'Teks default jika tidak ada kiriman'])
 <!DOCTYPE html>
 <html lang="en" class="h-full bg-gray-100 dark:bg-gray-950 scheme-light dark:scheme-dark">
 <head>
@@ -6,14 +7,14 @@
 	<meta http-equiv="X-UA-Compatible" content="ie=edge">
 	<title>Halaman Home</title>
 	<link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
-	@vite(['resources/css/app.css', 'resources/js/app.js'])
+	@vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/whatsapp.js'])
 </head>
 <body class="h-full">
 	
 <div class="min-h-full">
   <x-nav-bar></x-nav-bar>
 
-  <x-header>{{ $title }}</x-header>
+  <x-header :p="$p" >{{ $title }}</x-header>
   <main>
     <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       {{ $slot }}
