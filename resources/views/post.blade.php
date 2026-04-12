@@ -11,8 +11,8 @@
                   <div class="inline-flex items-center mr-3 text-sm text-gray-900 dark:text-white">
                       <img class="mr-4 w-16 h-16 rounded-full" src="{{ $post->image }}" alt="Jese Leos">
                       <div>
-                          <a href="#" rel="author" class="text-xl font-bold text-gray-900 dark:text-white hover:underline">{{ $post->author->name }}</a>
-                          <a href="/categories/{{ $post->category->slug }}" ><p class="text-base text-gray-500 dark:text-gray-400 hover:underline hover:text-black">{{ $post->category->name }}</p></a>
+                          <a href="/posts?author={{ $post->author->username }}" rel="author" class="text-xl font-bold text-gray-900 dark:text-white hover:underline">{{ $post->author->name }}</a>
+                          <a href="/posts?category={{ $post->category->slug }}" ><p class="text-base text-gray-500 dark:text-gray-400 hover:underline hover:text-black">{{ $post->category->name }}</p></a>
                           <p class="text-base text-gray-500 dark:text-gray-400"><time pubdate datetime="{{ $post['created_at'] }}">{{ $post['created_at']->diffForHumans() }}</time></p>
                       </div>
                   </div>

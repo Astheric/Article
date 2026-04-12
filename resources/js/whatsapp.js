@@ -27,11 +27,11 @@
 // };
 
 window.sendToWhatsApp = function () {
-    const email = document.getElementById("email").value;
+    const nama = document.getElementById("nama").value;
     const subject = document.getElementById("subject").value;
     const message = document.getElementById("message").value;
     const nomorWA = "6289653153029";
 
-    const text = `Halo, Kak Maulana:%0A%0A*Email:* ${email}%0A*Subject:* ${subject}%0A*Pesan:* ${message}`;
+    const text = `Halo, Kak Maulana%Perkenalkan nama saya ${nama}%0ASubject: ${subject}%0APesan: ${message}`;
     window.open(`https://wa.me/${nomorWA}?text=${text}`, "_blank");
 };
